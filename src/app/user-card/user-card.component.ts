@@ -8,6 +8,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 export class UserCardComponent {
   @Input() users: any;  // receive data
   @Output() remove = new EventEmitter<string>();  // send event upward
+  @Input() user!: any;
 
   onRemove() {
     this.remove.emit(this.users.name); // emit user's name upward

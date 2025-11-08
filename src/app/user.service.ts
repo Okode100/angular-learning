@@ -17,4 +17,8 @@ export class UserService {
     const updated = this.usersSource.value.filter(u => u.name !== name);
     this.usersSource.next(updated); // emit new value to all subscribers
   }
+
+  getUsers() {
+    return [];
+  }
 }
