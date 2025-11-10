@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import {Component} from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
@@ -14,11 +15,11 @@ export class UserService {
   users$ = this.usersSource.asObservable(); // expose as Observable
 
   removeUser(name: string) {
-    const updated = this.usersSource.value.filter(u => u.name !== name);
+    const updated = this.usersSource.value.filter((u: { name: string; }) => u.name !== name);
     this.usersSource.next(updated); // emit new value to all subscribers
   }
 
   getUsers() {
-    return [];
+    return this.users$; // <-- FIXED: return Observable
   }
 }

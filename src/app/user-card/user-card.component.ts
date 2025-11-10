@@ -1,16 +1,18 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-user-card',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './user-card.component.html',
-  styleUrl: './user-card.component.css'
+  styleUrls: ['./user-card.component.css']
 })
 export class UserCardComponent {
-  @Input() users: any;  // receive data
-  @Output() remove = new EventEmitter<string>();  // send event upward
-  @Input() user!: any;
+  @Input() user: any;
+  @Output() remove = new EventEmitter<string>();
 
   onRemove() {
-    this.remove.emit(this.users.name); // emit user's name upward
+    this.remove.emit(this.user.name);
   }
 }

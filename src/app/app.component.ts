@@ -1,24 +1,33 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { UserService } from './user.service';
 import {CommonModule} from '@angular/common';
 import {UserCardComponent} from './user-card/user-card.component';
 
-
 @Component({
   selector: 'app-root',
+  standalone: true,
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css',
-  imports: [CommonModule, UserCardComponent]
+  styleUrls: ['./app.component.css'],
+  imports: [CommonModule, UserCardComponent] // you’ll add components here later if needed
 })
-export class AppComponent {
-  users: any[];
+export class AppComponent implements OnInit {
+  private usersSource: any;
+  private users: any[] | undefined;
 
-  constructor(private userService: UserService) {
-    this.users = this.userService.getUsers();
-  }
+  constructor(private userService: UserService) {}
 
-  handleRemove(userName: string) {
-    this.userService.removeUser(userName);
-    this.users = this.userService.getUsers();
+  ngOnInit() {
+    this.usersSource.getUsers().subscribe({
+      next: (data: any[]) => {
+        this.users = data;
+        console.log('Fetched users:', data);
+      },
+      error: (err: any) => {
+        console.error('Error fetching users:', err);
+      }
+    });
   }
 }
+
+
+
