@@ -1,8 +1,17 @@
+.container {
+  border: 3px solid darkgoldenrod;
+  border-radius: 50px;
+  padding-left: 100px;
+  margin-right: 750px;
+}
+h2 {
+  text-decoration: underline;
+}
 .btn {
-  padding: 20px;
-  margin: 10px;
+  padding: 10px;
+  margin-top:10px;
   cursor: pointer;
-  background-color: mediumpurple;
-
-
+  background-color: goldenrod;
+  border: 2px solid goldenrod;
+  border-radius: 15px;
 }

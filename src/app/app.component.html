@@ -1,2 +1,26 @@
+<div class="container">
+<h2>Enter User</h2>
+Name :<input [(ngModel)]="newUserName" placeholder="Enter name" /> <br>
+Role :<input [(ngModel)]="newUserRole" placeholder="Enter role" /> <br>
+<button class="btn" (click)="addUser()">Add User</button>
 
-<app-user-card></app-user-card>
+<h2>User List</h2>
+<div *ngIf="users.length > 0; else noUsers">
+  <app-user-card
+    *ngFor="let user of users"
+    [user]="user"
+    (remove)="onRemoveUser($event)">
+  </app-user-card>
+</div>
+<ng-template #noUsers>
+  <p>No users available.</p>
+</ng-template>
+</div>
+<!--<ul>-->
+<!--&lt;!&ndash;  <li *ngFor="let user of users$ | async">&ndash;&gt;-->
+<!--&lt;!&ndash;    NAME: {{ user.name }} ROLE:&ndash;&gt;-->
+<!--&lt;!&ndash;  </li>&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;  <li *ngFor="let user of users$ | async">- {{ user.role }}&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;    <button (click)="onRemoveUser(user.name)">Remove</button>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;  </li>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;</ul>&ndash;&gt;-->

@@ -1,33 +1,49 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { UserService } from './user.service';
-import {CommonModule} from '@angular/common';
-import {UserCardComponent} from './user-card/user-card.component';
+import { UserCardComponent } from './user-card/user-card.component';
+import { map } from 'rxjs/operators';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
   standalone: true,
+  imports: [CommonModule, UserCardComponent, FormsModule],
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css'],
-  imports: [CommonModule, UserCardComponent] // you’ll add components here later if needed
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
-  private usersSource: any;
-  private users: any[] | undefined;
+  users: any[] = [];
+  newUserName: string = '';
+  newUserRole: string = '';
+  users$: any;
 
   constructor(private userService: UserService) {}
 
   ngOnInit() {
-    this.usersSource.getUsers().subscribe({
-      next: (data: any[]) => {
-        this.users = data;
-        console.log('Fetched users:', data);
-      },
-      error: (err: any) => {
-        console.error('Error fetching users:', err);
-      }
+    // ✅ initialize here, after DI is ready
+    this.users$ = this.userService.users$.pipe(
+      map(users => users.filter(u => u.name.startsWith('A')))
+    );
+
+    // Optional: keep a local array for manual updates or debugging
+    this.userService.users$.subscribe(data => {
+      this.users = data;
     });
   }
+
+  addUser() {
+    if (this.newUserName && this.newUserRole) {
+      this.userService.addUser({
+        name: this.newUserName,
+        role: this.newUserRole
+      });
+      this.newUserName = '';
+      this.newUserRole = '';
+    }
+  }
+
+  onRemoveUser(name: string) {
+    this.userService.removeUser(name);
+  }
 }
-
-
-

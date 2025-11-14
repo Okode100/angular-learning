@@ -12,7 +12,7 @@ export class UserCardComponent {
   @Input() user: any;
   @Output() remove = new EventEmitter<string>();
 
-  onRemove() {
+  onRemoveUser() {
     this.remove.emit(this.user.name);
   }
 }
